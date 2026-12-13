@@ -2,7 +2,7 @@ import { CARDS, DECKS, HOUSES, STATS, houseById, type Card, type DeckId, type Ho
 
 export type Rng = () => number;
 export type Player = { name: string; house: HouseId; stats: StatBlock; progenitors: number; antiques: string[] };
-export type Drawn = { cardId: string; by: number; choice: number | null; roll: number | null; outcome: Outcome | null; kept: boolean };
+export type Drawn = { uid?: number; cardId: string; by: number; choice: number | null; roll: number | null; outcome: Outcome | null; kept: boolean };
 export type GameState = {
   players: Player[]; turn: number; round: number;
   decks: Record<DeckId, string[]>; drawn: Drawn | null; omenDue: boolean; log: string[];
@@ -43,7 +43,7 @@ export function drawCard(s: GameState, deck: DeckId, rng: Rng): GameState {
   const who = s.players[s.turn];
   return {
     ...s, decks, omenDue: deck === "omen" ? false : s.omenDue,
-    drawn: { cardId: id, by: s.turn, choice: null, roll: null, outcome: null, kept: false },
+    drawn: { uid: Math.floor(rng() * 1e9), cardId: id, by: s.turn, choice: null, roll: null, outcome: null, kept: false },
     log: withLog(s, `${who.name} drew ${cardById(id).title} (${deck}).`),
   };
 }
