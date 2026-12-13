@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { NAV, SITE_NAME } from "@/lib/site";
 import { Wordmark } from "./Wordmark";
+import { AccountMenu, MobileAccount } from "@/components/auth/AccountMenu";
 
 export function Header() {
   const [open, setOpen] = useState(false);
@@ -21,6 +22,7 @@ export function Header() {
           })}
         </nav>
         <div className="ml-auto flex items-center gap-3 pr-4 sm:pr-8 xl:pr-12">
+          <AccountMenu />
           <Link href="/table" className="btn-gold btn-sm hidden sm:inline-flex">Play</Link>
           <button type="button" className="p-2 xl:hidden" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="mobile-nav" aria-label="Toggle menu">{open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}</button>
         </div>
@@ -28,6 +30,7 @@ export function Header() {
       {open && (
         <nav id="mobile-nav" aria-label="Mobile" className="border-t border-border bg-background px-5 pb-5 pt-2 xl:hidden">
           {[...NAV, { href: "/table", label: "Play the table" }].map((n) => <Link key={n.href} href={n.href} onClick={() => setOpen(false)} className="block border-b border-border/60 py-3 font-display uppercase tracking-wider hover:text-gold">{n.label}</Link>)}
+        <MobileAccount onGo={() => setOpen(false)} />
         </nav>
       )}
     </header>
