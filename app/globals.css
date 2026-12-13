@@ -300,3 +300,5 @@ body{font-family:var(--font-body)}
 .ll-prose a{color:hsl(var(--gold));text-decoration:underline}
 .ll-prose h2{font-size:1.75rem;font-weight:600;margin:2.2rem 0 .7rem;line-height:1.2}
 .skip-link{position:absolute;left:-999px;top:8px;z-index:100}.skip-link:focus{left:8px}
+
+@keyframes sx-fade{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
