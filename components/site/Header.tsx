@@ -21,10 +21,10 @@ export function Header() {
             return <Link key={n.href} href={n.href} aria-current={on ? "page" : undefined} className={`flex items-center border-b-2 px-5 font-display text-sm font-semibold uppercase tracking-wider transition-colors hover:text-gold ${on ? "border-gold text-gold" : "border-transparent text-foreground/90"}`}>{n.label}</Link>;
           })}
         </nav>
-        <div className="ml-auto flex items-center gap-3 pr-4 sm:pr-8 xl:pr-12">
+        <div className="ml-auto flex items-stretch xl:ml-0">
+          <Link href="/table" className="btn-gold btn-sm my-auto mr-4 hidden sm:inline-flex xl:mr-6">Play</Link>
           <AccountMenu />
-          <Link href="/table" className="btn-gold btn-sm hidden sm:inline-flex">Play</Link>
-          <button type="button" className="p-2 xl:hidden" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="mobile-nav" aria-label="Toggle menu">{open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}</button>
+          <button type="button" className="px-5 xl:hidden" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="mobile-nav" aria-label="Toggle menu">{open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}</button>
         </div>
       </div>
       {open && (
