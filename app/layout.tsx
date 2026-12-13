@@ -6,6 +6,7 @@ import "@fontsource/cormorant-garamond/500.css";
 import "@fontsource/cormorant-garamond/600.css";
 import "@fontsource/cormorant-garamond/400-italic.css";
 import "./globals.css";
+import Light from "@/components/Light";
 import { SITE_NAME, SITE_URL, TAGLINE } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -19,5 +20,5 @@ export const metadata: Metadata = {
 };
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#07080b" };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return (<html lang="en-GB"><body>{children}</body></html>);
+  return (<html lang="en-GB"><body>{children}<Light /></body></html>);
 }
