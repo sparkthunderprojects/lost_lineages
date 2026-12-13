@@ -60,6 +60,7 @@ const Icon = ({ d }: { d: string }) => (<svg viewBox="0 0 24 24" fill="none" str
 
 function Play({ game, setGame, onQuit }: { game: GameState; setGame: (g: GameState) => void; onQuit: () => void }) {
   const [tab, setTab] = useState<Tab>(null);
+  const [confirmQuit, setConfirmQuit] = useState(false);
   const me = game.players[game.turn];
   const house = houseById(me.house);
   const drawn = game.drawn;
@@ -154,7 +155,7 @@ function Play({ game, setGame, onQuit }: { game: GameState; setGame: (g: GameSta
         <aside className="layer side" aria-label="Menu">
           <button className="close" onClick={() => setTab(null)} aria-label="Close menu">×</button>
           {tab === "rules" && <RulesPanel />}
-          {tab === "log" && <div className="log"><h3 style={{ marginBottom: 8 }}>Game log</h3>{game.log.map((l, i) => <p key={i}>{l}</p>)}<div className="actions"><button className="btn" onClick={() => { if (confirm("Leave this game? It will be cleared.")) onQuit(); }}>Quit game</button></div></div>}
+          {tab === "log" && <div className="log"><h3 style={{ marginBottom: 8 }}>Game log</h3>{game.log.map((l, i) => <p key={i}>{l}</p>)}<div className="actions"><button className="btn" onClick={() => { if (confirmQuit) onQuit(); else setConfirmQuit(true); }}>{confirmQuit ? "Tap again to quit and clear" : "Quit game"}</button></div></div>}
           {tab === "house" && (
             <div>
               <h3>House {house.name}</h3>
