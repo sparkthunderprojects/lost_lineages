@@ -38,11 +38,11 @@ function Setup({ onStart }: { onStart: (g: GameState) => void }) {
     next[i] = id; setHouses(next);
   };
   return (
-    <main className="stage"><div className="hero">
-      <p className="eyebrow">Knightverge presents</p>
+    <main className="stage table-root"><div className="hero">
+      <p className="teyebrow">Knightverge presents</p>
       <h1 className="title">Lost Lineages</h1>
       <p className="lede">Choose who sits at the table. Each player leads a different House.</p>
-      <section className="frame setup-card">
+      <section className="tframe setup-card">
         <h2>The Table</h2>
         <p className="sub">Players</p>
         <div className="count" role="group" aria-label="Number of players">
@@ -51,7 +51,7 @@ function Setup({ onStart }: { onStart: (g: GameState) => void }) {
         {rows.map((i) => (
           <div className="prow" key={i}>
             <label className="pname"><small>Player {i + 1} · House {houseById(houses[i]).name}</small>
-              <input className="field" placeholder={`Player ${i + 1}`} value={names[i]} onChange={(e) => setNames(names.map((n, j) => j === i ? e.target.value : n))} aria-label={`Player ${i + 1} name`} />
+              <input className="tfield" placeholder={`Player ${i + 1}`} value={names[i]} onChange={(e) => setNames(names.map((n, j) => j === i ? e.target.value : n))} aria-label={`Player ${i + 1} name`} />
             </label>
             <div className="picks" role="group" aria-label={`Player ${i + 1} House`}>
               {HOUSES.map((h) => (
@@ -88,15 +88,15 @@ function Play({ game, setGame, onQuit }: { game: GameState; setGame: (g: GameSta
   const toggle = (t: Tab) => setTab(tab === t ? null : t);
 
   return (
-    <main className="table" data-mood={card?.deck ?? ""}>
+    <main className="tbl table-root" data-mood={card?.deck ?? ""}>
       <div className="mood" />
-      <nav className="layer rail frame" aria-label="Menus">
+      <nav className="layer rail tframe" aria-label="Menus">
         <button className={tab === "house" ? "on" : ""} onClick={() => toggle("house")} aria-label="House and Stats"><Icon d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6z" />House</button>
         <button className={tab === "log" ? "on" : ""} onClick={() => toggle("log")} aria-label="Game log"><Icon d="M5 4h14v16H5zM9 9h6M9 13h6" />Log</button>
         <button className={tab === "rules" ? "on" : ""} onClick={() => toggle("rules")} aria-label="Rules"><Icon d="M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13C17 4 14 4.5 12 6zM12 6v13" />Rules</button>
       </nav>
 
-      <div className="layer turnbar frame" aria-label="Turn order">
+      <div className="layer turnbar tframe" aria-label="Turn order">
         {game.players.map((p, i) => (
           <div key={i} className={`seat ${i === game.turn ? "on" : ""}`} aria-current={i === game.turn}>
             <div className="av"><img src={houseById(p.house).avatar} alt="" /></div>
@@ -121,7 +121,7 @@ function Play({ game, setGame, onQuit }: { game: GameState; setGame: (g: GameSta
         <div className="hcard"><h4>Progenitor</h4><Tilt>{house.art ? <div className="cf"><img src={house.art} alt={`${house.name} progenitor`} /></div> : <HouseGen name={`${house.name} Progenitor`} motto={`${me.progenitors} remain`} />}</Tilt></div>
       </div>
 
-      <div className="layer statstrip frame" aria-label={`${me.name}'s Stats`}>
+      <div className="layer statstrip tframe" aria-label={`${me.name}'s Stats`}>
         {STATS.map((s) => (
           <div key={s} className={`chip ${me.stats[s] > 0 ? "pos" : me.stats[s] < 0 ? "neg" : ""} ${s === house.core ? "core" : ""}`}>
             <span>{s}</span><b>{me.stats[s] > 0 ? "+" : ""}{me.stats[s]}</b>
@@ -157,7 +157,7 @@ function Play({ game, setGame, onQuit }: { game: GameState; setGame: (g: GameSta
       )}
 
       {card?.choices && drawn && (
-        <aside className="layer tome frame" aria-label="Tome of Shadows">
+        <aside className="layer tome tframe" aria-label="Tome of Shadows">
           <h4>Event: {card.title}</h4>
           <p className="ln" style={{ borderLeft: 0 }}>Roll 1d6 to determine your outcome, based on your decision.</p>
           {card.choices.map((c, ci) => (

@@ -11,7 +11,7 @@ export function RulesPanel() {
   }, [q]);
   return (
     <div>
-      <input className="field search" placeholder="Search rules" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search rules" />
+      <input className="tfield search" placeholder="Search rules" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search rules" />
       {shown.length === 0 && <p style={{ color: "var(--dim)" }}>No rules match.</p>}
       {shown.map((r) => {
         const isOpen = open === r.id || (q.trim() !== "" && shown.length <= 3);
